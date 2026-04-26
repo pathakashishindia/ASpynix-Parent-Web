@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: windows-latest
     permissions:
-      contents: read #This is required for actions/checkout
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -24,29 +24,32 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build with dotnet
-        run: dotnet build ASpynix.Web/ASpynix.Web.csproj --configuration Release
-        
+        # Wildcard use kiya hai taaki path ka error na aaye
+        run: dotnet build **/*.csproj --configuration Release
+
       - name: dotnet publish
-        run: dotnet publish ASpynix.Web/ASpynix.Web.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp"
-        
+        # Publish output ko ek specific temporary folder mein daal rahe hain
+        run: dotnet publish **/*.csproj -c Release -o ./publish
+
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          path: ./publish
 
   deploy:
     runs-on: windows-latest
     needs: build
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
+      id-token: write
+      contents: read
 
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: .net-app
+          path: ./deploy-package
       
       - name: Login to Azure
         uses: azure/login@v2
@@ -61,5 +64,4 @@ jobs:
         with:
           app-name: 'ASpynix-Parent-Web'
           slot-name: 'Production'
-          package: .
-          
+          package: ./deploy-package
