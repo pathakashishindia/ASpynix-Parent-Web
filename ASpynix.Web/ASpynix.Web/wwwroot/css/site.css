@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&display=swap');
+
+:root {
+    /* Main Mediterranean Purple Palette */
+    --bg-deep: #49225B;
+    --accent-mid: #6E3482;
+    --accent-light: #A56ABD;
+    --text-pale: #E7DBEF;
+    --text-white: #F5EBFA;
+    --pankh-pink: #FF69B4;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, .display-1 {
+    font-family: 'Playfair Display', serif !important;
+    font-weight: 900;
+}
+
+.brand-purple {
+    color: var(--accent-light);
+}
+
+.text-pale {
+    color: var(--text-pale);
+}
+
+/* Global Centering Fix for specific containers */
+section, .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Glass Card Global Stylings */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 35px;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+    .glass-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--text-white);
+    }
+
+/* River Workflow styling (Centered Vertical line) */
+.Workflow-River .river-container {
+    border-left: 2px dashed var(--accent-light);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.Workflow-River .river-node {
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 60px;
+    text-align: left;
+}
+
+    .Workflow-River .river-node::before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 15px;
+        width: 18px;
+        height: 18px;
+        background: var(--accent-light);
+        border-radius: 50%;
+    }
+
+/* --- The Blob (Founder & Team) styling from Desired Look --- */
+.team-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.team-photo-frame {
+    width: 140px;
+    height: 140px;
+    background: var(--accent-mid);
+    border: 2px solid var(--accent-light);
+    overflow: hidden;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+    /* This creates the desired asymmetric organic shape */
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+    .team-photo-frame img {
+        width: 110%; /* Makes image fill the blob properly */
+        height: 110%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+/* Hover effects for blobs */
+.team-item:hover .team-photo-frame {
+    /* Shape shift and scale on hover for dynamic feel */
+    border-radius: 30% 70% 70% 30% / 50% 60% 40% 50%;
+    transform: scale(1.1) rotate(3deg);
+    border-color: var(--text-white);
+    box-shadow: 0 15px 30px rgba(165, 106, 189, 0.4);
+}
+
+    .team-item:hover .team-photo-frame img {
+        transform: scale(1.15);
+    }
+
+/* Ventrues Grid specific fixes */
+.Ventures-Grid .row {
+    justify-content: center;
+}
+
+/* Special NGO node styling */
+.pankh-tile {
+    border: 2px solid var(--pankh-pink) !important;
+    background: rgba(255, 105, 180, 0.08) !important;
+}
+
+.pankh-title {
+    font-family: 'Dancing Script', cursive !important;
+    color: var(--pankh-pink) !important;
+    font-size: 2.2rem !important;
+}
+
+/* Business Marquee continuous loop */
+.business-marquee {
+    background: rgba(0,0,0,0.2);
+    padding: 25px 0;
+    border-y: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: flex;
+    animation: scroll-left 35s linear infinite;
+    width: max-content;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-item {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 0 40px;
+    color: var(--text-pale);
+}
+
+/* Contact Section & Form Control styling */
+.Contact-Section .form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border-radius: 12px;
+}
+
+.social-hub a {
+    color: white;
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+    .social-hub a:hover {
+        color: var(--accent-light);
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+
+/* Chatbot Fixed position bottom-right */
+#chatbot-fixed {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+/* Navbar Fix: To prevent mixing logo and links */
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.nav-link {
+    margin: 0 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* Marquee Spacing: To prevent text overlap */
+.marquee-item {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 0 80px; /* Space increased */
+    color: var(--accent-light);
+    display: inline-block;
+}
+
+/* Client Echo Glass Card Fix */
+.echo-card {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Center alignment for Ecosystem Nodes */
+.row-cols-md-3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Tiles center align karega screen pe */
+}
+
+/* Glass Card centering content */
+.glass-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Content inside tiles centering */
+    justify-content: center;
+    text-align: center;
+    min-height: 200px;
+}

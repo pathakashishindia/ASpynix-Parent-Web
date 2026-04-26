@@ -1,0 +1,200 @@
+﻿@using ASpynix.Web.Models.Entities
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "ASpynix | Rural Tech Ecosystem";
+
+    var ventures = new List<Venture>
+    {
+        new Venture { Name = "AURIQ EDU", Category = "Education", Description = "Rural digital learning platform." },
+        new Venture { Name = "ELITE TUTORIALS", Category = "Coaching", Description = "High-end coaching for tier-3 cities." },
+        new Venture { Name = "ROYAL RESTAURANTS", Category = "Hospitality", Description = "Premium dining experience in villages." },
+        new Venture { Name = "PANKH", Category = "NGO", Description = "Empowering rural girls through education." },
+        new Venture { Name = "KLANZA FASHION", Category = "Retail", Description = "Direct-to-consumer rural fashion brand." },
+        new Venture { Name = "URBAN MESS", Category = "Food", Description = "Organized mess services for students." },
+        new Venture { Name = "QUICK CAB", Category = "Logistics", Description = "Rural-urban transport connectivity." },
+        new Venture { Name = "GLOW PARLOUR", Category = "Lifestyle", Description = "Professional grooming in rural sectors." },
+        new Venture { Name = "SOTD AUTO", Category = "Tech", Description = "Seamless operation & talent delivery." },
+        new Venture { Name = "ASPYNIX CLOUD", Category = "Infrastructure", Description = "Local server management nodes." },
+        new Venture { Name = "VILLAGE MART", Category = "Commerce", Description = "E-commerce for local produce." },
+        new Venture { Name = "TECH HUB", Category = "Innovation", Description = "Incubation center for rural startups." },
+        new Venture { Name = "MEDIA WING", Category = "Digital", Description = "Social presence for rural brands." }
+    };
+
+    var team = new[] {
+        new {N="Anshu", D="Managing Director"}, new {N="Krishna", D="CFO"},
+        new {N="Ayush", D="Edu-Portfolio Manager"}, new {N="Sanvi", D="Investment Partner Manager"},
+        new {N="Muskan", D="Media & HRO"}, new {N="Shruti", D="Business Executive"},
+        new {N="Arpita", D="Social Media Manager"}, new {N="Sudhir", D="Sales Manager"},
+        new {N="Aniket", D="Network & Asset Manager"}
+    };
+}
+
+<nav class="navbar navbar-expand navbar-dark bg-transparent py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a class="nav-link text-white m-0" asp-area="Identity" asp-page="/Account/Manage/Index">@User.Identity?.Name</a>
+            }
+            else
+            {
+                <a class="nav-link text-white m-0 small opacity-75" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                <a class="btn btn-sm rounded-pill px-3 shadow" style="background:var(--accent-light); color:white; font-size: 0.8rem; border:none;" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            }
+        </div>
+        
+        <a class="navbar-brand fw-black fs-3 m-0" href="/">AS<span class="brand-purple">pynix</span></a>
+    </div>
+</nav>
+
+<section class="container py-5 text-center mt-3 mb-5">
+    <h1 class="display-1 fw-bold mb-3">AS<span class="brand-purple">pynix</span></h1>
+    <h4 class="opacity-50">Rooted in Rural Excellence, Engineered for Infinity</h4>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 justify-content-center text-center">
+        <div class="col-md-5">
+            <div class="glass-card h-100">
+                <h3 class="brand-purple">Who We Are</h3>
+                <p class="small">Architecture infrastructure layer governing 13 futuristic ventures across rural India, bridging the gap between village talent and global demand.</p>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="glass-card h-100">
+                <h3 class="brand-purple">What We Do</h3>
+                <p class="small">Deploying specialized Ecosystem Nodes via the SOTD Automation engine to organize local operations with world-class professional standards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 Workflow-River">
+    <h2 class="text-center mb-5">Workflow Protocol</h2>
+    <div class="river-container mx-auto" style="max-width: 600px;">
+        <div class="river-node"><h4 class="brand-purple">01. Discovery Node</h4><p class="small opacity-50">Mapping rural talent clusters and unemployment zones pocket.</p></div>
+        <div class="river-node"><h4 class="brand-purple">02. Tech Incubation Stack</h4><p class="small opacity-50">Deploying local ASpynix cloudstacks & automated nodes.</p></div>
+        <div class="river-node"><h4 class="brand-purple">03. Marketplace Capture</h4><p class="small opacity-50">Connecting rural goods directly with urban demand centers.</p></div>
+    </div>
+</section>
+
+<section class="container py-5 text-center">
+    <h2 class="mb-5">Visionaries</h2>
+    <div class="row justify-content-center gap-5">
+        <div class="col-md-5 team-item">
+            <div class="team-photo-frame">
+                <img src="/images/founders/Anjali.jpg" onerror="this.src='/images/founders/Anjali.jpeg';">
+            </div>
+            <h3>Anjalii</h3>
+            <p class="brand-purple fw-bold mb-1">CEO & Co-Founder</p>
+        </div>
+        <div class="col-md-5 team-item">
+            <div class="team-photo-frame">
+                <img src="/images/founders/Ashish.jpg" onerror="this.src='/images/founders/Ashish.jpeg';">
+            </div>
+            <h3>Ashish Pathak</h3>
+            <p class="brand-purple fw-bold mb-1">CTO & Co-Founder</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 text-center">
+    <h2 class="mb-5">Our Core Team</h2>
+    <div class="row row-cols-2 row-cols-md-5 g-4 justify-content-center">
+        @foreach (var m in team)
+        {
+            <div class="col team-item mb-4">
+                <div class="team-photo-frame">
+                    <img src="/images/team/@(m.N).jpeg" onerror="this.src='/images/team/@(m.N).jpg';">
+                </div>
+                <h6 class="fw-bold mb-0">@m.N</h6>
+                <small class="opacity-50" style="font-size: 10px;">@m.D</small>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="text-center mb-5">Ecosystem Nodes</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+        @foreach (var v in ventures)
+        {
+            <div class="col">
+                <div class="glass-card h-100 @(v.Name == "PANKH" ? "pankh-tile" : "")">
+                    <small class="brand-purple fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">@v.Category</small>
+                    <h3 class="@(v.Name == "PANKH" ? "pankh-title" : "")">@v.Name</h3>
+                    <p class="small opacity-50 mb-0">@v.Description</p>
+                    <span class="badge bg-dark mt-auto border border-secondary" style="font-size: 10px;">Deployment Active</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<div class="business-marquee my-5 py-4 border-top border-bottom border-secondary border-opacity-10">
+    <div class="marquee-content">
+        @foreach (var b in new[] { "PANKH", "ROYAL RESTAURANTS", "KLANZA", "GLOW PARLOUR", "AURIQ EDU" })
+        {
+            <span class="marquee-item brand-purple mx-5">@b</span>
+        }
+        @foreach (var b in new[] { "PANKH", "ROYAL RESTAURANTS", "KLANZA", "GLOW PARLOUR", "AURIQ EDU" })
+        {
+            <span class="marquee-item brand-purple mx-5">@b</span>
+        }
+    </div>
+</div>
+
+<section class="container py-5 text-center">
+    <h2 class="mb-5">Client Echo</h2>
+    <div class="row g-4 justify-content-center">
+        @for (int i = 1; i <= 3; i++)
+        {
+            <div class="col-md-4">
+                <div class="glass-card text-start h-100">
+                    <p class="small italic opacity-75">"ASpynix tech transformed our rural outreach perfectly."</p>
+                    <div class="text-warning mb-2">★★★★★</div>
+                    <small class="opacity-50">- Partner @i</small>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="glass-card p-5 mx-auto w-100" style="max-width: 950px; text-align: left; align-items: stretch;">
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6 border-end border-secondary border-opacity-25">
+                <h2 class="brand-purple mb-4">Contact Us</h2>
+                <p>support@aspynix.com | Ranchi, India</p>
+                <div class="d-flex gap-4 fs-2 mt-4"><i class="bi bi-instagram"></i><i class="bi bi-linkedin"></i></div>
+            </div>
+            <div class="col-md-6 text-center">
+                <h4 class="mb-3">Drop Your Query / Feedback</h4>
+                <input type="text" id="fbName" class="form-control bg-dark text-white mb-2" placeholder="Full Name">
+                <textarea id="fbMessage" class="form-control bg-dark text-white mb-3" rows="3" placeholder="Your Feedback"></textarea>
+                <button id="btnSubmit" class="btn btn-outline-light w-100 rounded-pill py-2 border-0" style="background:var(--accent-light);">SUBMIT FEEDBACK</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="container py-5 text-center opacity-50">
+    <p class="small">© 2026 ASpynix Infrastructure. Engineered by Ashish Pathak.</p>
+</footer>
+
+<div id="chatbot-fixed" style="position:fixed; bottom:30px; right:30px; width:60px; height:60px; background:var(--accent-light); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+    <i class="bi bi-chat-dots-fill text-white fs-3"></i>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $('#btnSubmit').click(function () {
+    var name = $('#fbName').val(); var msg = $('#fbMessage').val();
+    if(!name || !msg) { alert("Data dalo bhai!"); return; }
+    $.post('/Home/SubmitFeedback', { fullName: name, message: msg }, function (res) {
+    if (res.success) { alert(res.message); $('#fbName, #fbMessage').val(''); }
+    });
+    });
+</script>
